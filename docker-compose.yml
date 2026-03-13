@@ -1,0 +1,16 @@
+services:
+  app:
+    build: .
+    container_name: simova-nemoc
+    restart: unless-stopped
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.simova-nemoc.rule=Host(`simova-nemoc.pavlin.dev`)"
+      - "traefik.http.routers.simova-nemoc.entrypoints=web"
+      - "traefik.http.services.simova-nemoc.loadbalancer.server.port=3000"
+    networks:
+      - web
+
+networks:
+  web:
+    external: true
